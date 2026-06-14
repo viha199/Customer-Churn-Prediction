@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Churn Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Churn Prediction System</h1>
+
+    <form action="/predict" method="post">
+
+        <!-- BASIC INFO -->
+        <h3>Basic Information</h3>
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <label>Senior Citizen</label>
+        <input type="number" name="SeniorCitizen" placeholder="0 = No, 1 = Yes" required>
+
+        <label>Partner</label>
+        <input type="text" name="Partner" placeholder="Yes / No" required>
+
+        <label>Dependents</label>
+        <input type="text" name="Dependents" placeholder="Yes / No" required>
+
+        <label>Tenure (Months)</label>
+        <input type="number" name="tenure" placeholder="e.g. 12" required>
+
+        <label>Phone Service</label>
+        <input type="text" name="PhoneService" placeholder="Yes / No" required>
+
+        <!-- SERVICES -->
+        <h3>Services</h3>
+
+        <label>Internet Service</label>
+        <select name="InternetService">
+            <option value="DSL">DSL</option>
+            <option value="Fiber optic">Fiber optic</option>
+            <option value="No">No</option>
+        </select>
+
+        <label>Multiple Lines</label>
+        <select name="MultipleLines">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No phone service</option>
+        </select>
+
+        <label>Online Security</label>
+        <select name="OnlineSecurity">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Online Backup</label>
+        <select name="OnlineBackup">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Device Protection</label>
+        <select name="DeviceProtection">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Tech Support</label>
+        <select name="TechSupport">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Streaming TV</label>
+        <select name="StreamingTV">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <label>Streaming Movies</label>
+        <select name="StreamingMovies">
+            <option>Yes</option>
+            <option>No</option>
+            <option>No internet service</option>
+        </select>
+
+        <!-- BILLING -->
+        <h3>Billing Information</h3>
+
+        <label>Contract Type</label>
+        <select name="Contract">
+            <option>Month-to-month</option>
+            <option>One year</option>
+            <option>Two year</option>
+        </select>
+
+        <label>Paperless Billing</label>
+        <select name="PaperlessBilling">
+            <option>Yes</option>
+            <option>No</option>
+        </select>
+
+        <label>Payment Method</label>
+        <select name="PaymentMethod">
+            <option>Electronic check</option>
+            <option>Mailed check</option>
+            <option>Bank transfer (automatic)</option>
+            <option>Credit card (automatic)</option>
+        </select>
+
+        <!-- FINANCIAL -->
+        <h3>Charges</h3>
+
+        <label>Monthly Charges</label>
+        <input type="number" step="0.01" name="MonthlyCharges" required>
+
+        <label>Total Charges</label>
+        <input type="number" step="0.01" name="TotalCharges" required>
+
+        <button type="submit">Predict Churn</button>
+
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+
+</div>
+
+</body>
+</html>
