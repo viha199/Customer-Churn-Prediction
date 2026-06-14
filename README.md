@@ -21,7 +21,7 @@ Customer churn is a major problem in subscription-based businesses. The goal of 
 
 ## Machine Learning Approach
 
-- Dataset: Telco Customer Churn (Kaggle)
+- Dataset: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 - Type: Binary Classification
 - Algorithm: Random Forest Classifier
 - Preprocessing:
